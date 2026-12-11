@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #0f1115;
+  color: #e2e8f0;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1e293b;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #38bdf8;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.ok {
+  background: #064e3b;
+  color: #34d399;
+}
+
+.badge.error {
+  background: #450a0a;
+  color: #f87171;
+}
+
+.badge.status-scanning { background: #1e3a5f; color: #60a5fa; }
+.badge.status-opening { background: #4d1b0a; color: #fb923c; }
+.badge.status-position_active { background: #14532d; color: #86efac; }
+.badge.status-exiting { background: #581c87; color: #d8b4fe; }
+.badge.status-kill_switch { background: #7f1d1d; color: #fca5a5; }
+.badge.status-unknown { background: #334155; color: #cbd5e1; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #334155;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  color: #94a3b8;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.metric {
+  background: #0f172a;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.positive { color: #34d399; }
+.negative { color: #f87171; }
+.neutral { color: #e2e8f0; }
+
+.positions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.position {
+  background: #0f172a;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.position .symbol {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.position .direction.long { color: #34d399; }
+.position .direction.short { color: #f87171; }
+
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.market-table th,
+.market-table td {
+  text-align: right;
+  padding: 10px 8px;
+  border-bottom: 1px solid #334155;
+}
+
+.market-table th {
+  color: #94a3b8;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: #1e293b;
+}
+
+.market-table td:first-child,
+.market-table th:first-child {
+  text-align: left;
+}
+
+.market-table tr:hover td {
+  background: #334155;
+}
+
+.equity-detail {
+  margin-top: 12px;
+  display: flex;
+  gap: 16px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  flex-wrap: wrap;
+}
+
+.candidate-banner {
+  background: #0f172a;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+.candidate-banner.positive {
+  background: #064e3b;
+  color: #34d399;
+}
+
+.candidate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.candidate-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 56px 40px 80px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.candidate-rank {
+  color: #64748b;
+}
+
+.candidate-symbol {
+  font-weight: 600;
+}
+
+.candidate-score {
+  text-align: right;
+  font-weight: 700;
+}
+
+.candidate-bar {
+  height: 6px;
+  background: #0f172a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.candidate-bar-fill {
+  display: block;
+  height: 100%;
+  background: #475569;
+  border-radius: 3px;
+}
+
+.candidate-bar-fill.ok {
+  background: #34d399;
+}
+
+.candidate-threshold {
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.loading {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
+.loading h1 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
